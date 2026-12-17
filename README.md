@@ -48,7 +48,7 @@ CI enforces three things on every PR:
 2. **`buf breaking`** against `main`, so a renamed field or a changed field number can't ship by accident. Additive changes pass; breaking ones need a new `v2` package.
 3. **Generated code is in sync**: CI regenerates and fails on any diff.
 
-Releases are git tags (`v0.1.0`, …). Services pin a tag in their `go.mod`.
+Services pin a commit of this module in their `go.mod` (`go get github.com/ChumelRamirez/courier-proto@main`), so a contract change reaches a service only when that service opts in.
 
 ## Design notes
 
